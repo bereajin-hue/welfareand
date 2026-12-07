@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+/* ───────────────────────── 디자인 토큰 (docs/03-design-system.md) ───────────────────────── */
+@theme {
+  /* 컬러 — 임의 hex 사용 금지, 아래 토큰만 사용 */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-brand-50: #eef3fe;
+  --color-brand-100: #d6e1fc;
+  --color-brand-500: #3f6fe5;
+  --color-brand-600: #2f5bcc;
+  --color-brand-700: #2249a8;
+
+  --color-ink-900: #111111;
+  --color-ink-700: #333333;
+  --color-ink-600: #595959; /* surface-muted 위 캡션용 (대비 4.5:1 확보) */
+  --color-ink-500: #767676;
+  --color-ink-300: #c9cdd4; /* 보더 */
+  --color-ink-200: #e5e7eb; /* 구분선 */
+
+  --color-surface: #ffffff;
+  --color-surface-muted: #f3f4f6;
+
+  --color-accent-red: #e8452c; /* 큰 통계 수치에만 소량 사용 (작은 글자 금지: 대비 3.9:1) */
+  --color-danger: #c52a14; /* 폼 에러·필수 표기 텍스트 (대비 5.6:1) */
+
+  --color-soon-50: #fef3c7;
+  --color-soon-500: #f59e0b;
+  --color-soon-800: #92400e;
+
+  --color-kakao: #fee500;
+  --color-kakao-ink: #191919;
+
+  /* 타이포 — 모바일 → 데스크톱 유동 스케일 */
+  --font-sans:
+    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui,
+    "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+
+  --text-display: clamp(2.5rem, 1.75rem + 3.2vw, 4.5rem);
+  --text-display--line-height: 1.2;
+  --text-display--font-weight: 800;
+  --text-display--letter-spacing: -0.03em;
+
+  --text-h1: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+  --text-h1--line-height: 1.25;
+  --text-h1--font-weight: 700;
+  --text-h1--letter-spacing: -0.025em;
+
+  --text-h2: clamp(1.625rem, 1.25rem + 1.6vw, 2.5rem);
+  --text-h2--line-height: 1.3;
+  --text-h2--font-weight: 700;
+  --text-h2--letter-spacing: -0.02em;
+
+  --text-h3: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  --text-h3--line-height: 1.35;
+  --text-h3--font-weight: 700;
+
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.6;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.5;
+
+  --text-stat: clamp(3rem, 2rem + 4.2vw, 5.5rem);
+  --text-stat--line-height: 1;
+  --text-stat--font-weight: 800;
+  --text-stat--letter-spacing: -0.03em;
+
+  /* radius */
+  --radius-button: 12px;
+  --radius-card: 16px;
+  --radius-block: 24px;
+  --radius-signature: 48px;
+
+  /* 그림자 */
+  --shadow-card: 0 1px 2px rgb(17 17 17 / 0.04), 0 8px 24px rgb(17 17 17 / 0.06);
+  --shadow-float: 0 12px 32px rgb(47 91 204 / 0.25);
+  --shadow-header: 0 1px 0 rgb(17 17 17 / 0.06), 0 6px 20px rgb(17 17 17 / 0.05);
+
+  /* 레이아웃 */
+  --container-site: 1200px;
+
+  /* 모션 */
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* ───────────────────────── 전역 ───────────────────────── */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5.5rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    @apply bg-surface font-sans text-body text-ink-700 antialiased;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-ink-900;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+  ::selection {
+    @apply bg-brand-100 text-ink-900;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 하이라이트 마커: 하단 50% 형광펜 */
+@utility mark-highlight {
+  background-image: linear-gradient(transparent 52%, var(--color-brand-100) 52%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding-inline: 0.08em;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Reveal (components/ui/reveal.tsx) */
+[data-reveal] {
+  transition:
+    opacity 0.5s ease-out,
+    transform 0.5s ease-out;
+}
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(16px);
+}

@@ -1,0 +1,12 @@
+.next
+node_modules
+pnpm-lock.yaml
+docs
+prompts
+.claude
+reports
+CLAUDE.md
+AGENTS.md
+README.md
+PROGRESS.md
+DEPLOY.md
