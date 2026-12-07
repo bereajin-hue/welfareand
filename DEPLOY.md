@@ -15,7 +15,7 @@
 | 항목 | 값 |
 |---|---|
 | Project/Worker name | `welfareand` (`wrangler.jsonc`의 name과 동일해야 함) |
-| Production branch | `claude/eloquent-hopper-f1qeoq` (또는 이 브랜치를 main에 병합 후 `main`) |
+| Production branch | `claude/eloquent-hopper-f1qeoq` (저장소 기본 브랜치) |
 | Build command | `pnpm run cf:build` |
 | Deploy command | `npx opennextjs-cloudflare deploy` |
 | Root directory | `/` (기본값) |

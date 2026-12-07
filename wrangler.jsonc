@@ -3,6 +3,9 @@
   "name": "welfareand",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-01",
+  // workers.dev 주소 사용 (예: https://welfareand.bereajin.workers.dev) + 브랜치별 미리보기 주소
+  "workers_dev": true,
+  "preview_urls": true,
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
     "directory": ".open-next/assets",
