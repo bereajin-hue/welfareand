@@ -49,12 +49,12 @@ export const site = {
   brochureUrl: process.env.NEXT_PUBLIC_BROCHURE_URL || null,
 
   nav: [
-    { label: "강점", href: "/why" },
-    { label: "서비스", href: "/service" },
-    { label: "구축 타입", href: "/types" },
-    { label: "시스템", href: "/system" },
+    { label: "서비스 소개", href: "/why" },
+    { label: "주요 혜택", href: "/service" },
+    { label: "구축 유형", href: "/types" },
+    { label: "기능 및 보안", href: "/system" },
     { label: "도입 사례", href: "/cases" },
-    { label: "도입 절차", href: "/process" },
+    { label: "이용 안내", href: "/process" },
   ] satisfies NavItem[],
 
   primaryCta: { label: "무료 구축 상담", href: "/contact", track: "무료 구축 상담" } satisfies Cta,

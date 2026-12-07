@@ -83,14 +83,14 @@ export function Header() {
         </Link>
 
         <nav aria-label={site.header.mainNav} className="hidden lg:block">
-          <ul className="flex items-center gap-1 xl:gap-2">
+          <ul className="flex items-center xl:gap-1">
             {site.nav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={cn(
-                    "rounded-button px-3 py-2 font-semibold text-ink-700 transition-colors hover:text-brand-600",
+                    "rounded-button px-2.5 py-2 text-[0.9375rem] font-semibold whitespace-nowrap text-ink-700 transition-colors hover:text-brand-600 xl:px-3 xl:text-body",
                     isActive(item.href) && "text-brand-600",
                   )}
                 >
@@ -105,7 +105,7 @@ export function Header() {
           <a
             href={telHref(site.contact.build.phone)}
             data-location="header"
-            className="hidden items-center gap-1.5 rounded-button px-2 py-2 font-bold text-ink-900 tabular hover:text-brand-600 xl:inline-flex"
+            className="hidden items-center gap-1.5 rounded-button px-2 py-2 font-bold whitespace-nowrap text-ink-900 tabular hover:text-brand-600 2xl:inline-flex"
           >
             <Phone aria-hidden="true" size={18} className="text-brand-500" />
             <span className="sr-only">{site.header.phoneLabel} </span>
@@ -115,7 +115,7 @@ export function Header() {
             location="header"
             variant="ghost"
             size="sm"
-            className="hidden lg:inline-flex"
+            className="hidden xl:inline-flex"
             label={site.header.brochureLabel}
           />
           <ButtonLink
