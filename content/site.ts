@@ -10,12 +10,20 @@ export const site = {
   company: "(주)유니버스코리아",
   slogan: "복지를 더하다, 만족을 더하다",
   subSlogan: "격이 다른 복지 솔루션",
+  ogImage: {
+    url: "/og.png",
+    width: 1200,
+    height: 630,
+    alt: "복지앤 - 복지를 더하다, 만족을 더하다",
+  },
   ogTagline: "구축비·운영비·최소충전 0원 · 1명부터 무약정",
   positioning: "경영진과 임직원이 모두 만족하는 복지 플랫폼",
   description:
     "구축비·운영비·최소 충전 포인트 0원, 1명부터 무약정으로 시작하는 기업 전용 폐쇄형 복지몰. 100여 개 고객사, 150만 회원이 이용하는 복지앤에서 무료 구축 상담을 받아보세요.",
   address: "인천광역시 연수구 인천타워대로301, 센텀하이브 B동 828호",
   legacyWebsite: "https://welfarekorea.kr/",
+  /** 프리뷰 배포(workers.dev 등)에서 검색엔진 수집 차단: NEXT_PUBLIC_NOINDEX=1 */
+  noindex: process.env.NEXT_PUBLIC_NOINDEX === "1",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://welfarekorea.kr").replace(/\/$/, ""),
 
   contact: {

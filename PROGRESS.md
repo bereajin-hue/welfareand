@@ -11,7 +11,7 @@
 - [x] **Phase 4 서브페이지** — /why, /service, /types(탭+퀴즈→`/contact?type=`), /system(토글+대시보드 핫스팟), /cases(로고 미승인→업종 카드), /process(비용처리 표·모바일 카드·세무 고지·FAQPage JSON-LD)
 - [x] **Phase 5 전환** — zod 공용 스키마(`build|partner|brochure`), /contact 폼(RHF, `?type=`·`?inquiry=` 프리필, 동의 필수, honeypot, 제출 상태), `POST /api/inquiry`(검증→rate limit→Resend 또는 콘솔→웹훅), /contact/thanks(generate_lead), /partner 폼, 소개서 요청 모달, /privacy·/terms 골격
 - [x] **Phase 6 SEO·성능·QA** — 페이지별 metadata·canonical·OG, sitemap/robots, OG 이미지(브랜드 블루+슬로건), BreadcrumbList, QA 리포트(`reports/qa-20261207.md`), 스크린샷(`reports/screens/` 360·768·1280), Playwright 스모크 44건
-- [x] **Phase 7 배포 준비** — `DEPLOY.md`, `next.config.ts` 보안 헤더(CSP·XFO·Referrer·HSTS·Permissions) 적용
+- [x] **Phase 7 배포 준비** — `DEPLOY.md`(Cloudflare 기본, Vercel 대안), `next.config.ts` 보안 헤더(CSP·XFO·Referrer·HSTS·Permissions) 적용
 
 ## 품질 게이트 현황
 
@@ -37,6 +37,15 @@
 - 장보기·새벽배송 카드: 브리프상 "새벽배송(예정, 일부지역)"이나 사이트맵이 카드 전체를 "(예정)"으로 표기 → 보수적으로 **카드 전체 오픈 예정** 처리.
 - 명품관: 브랜드 실명(프라다 등) 미표기 — 상표 노출 리스크 회피.
 - 고객사 그리드·마퀴: 로고 미승인 상태라 **고객사명도 노출하지 않고 업종만** 표시(`clients[].logoApproved=true` 시 이름·로고 표시).
+
+## Cloudflare 배포 준비 (2026-12-07)
+
+- [x] OpenNext for Cloudflare 설정 (`wrangler.jsonc`, `open-next.config.ts`, `pnpm cf:*`)
+- [x] Cloudflare 런타임(wrangler) 로컬 검증: 스모크 44/44, Worker 에러 0, 업로드 1.5MB(gzip)
+- [x] `cacheComponents` 비활성화 (OpenNext Cloudflare 미지원 → 요청이 멈추는 문제) — 전 페이지 SSG
+- [x] OG 이미지 정적 파일화 (`public/og.png`) — Workers에서 폰트 파일 읽기 불가
+- [x] 프리뷰 검색 차단 스위치 `NEXT_PUBLIC_NOINDEX=1`
+- [ ] **담당자 작업:** Cloudflare 대시보드에서 GitHub 저장소 연결 (DEPLOY.md 0장)
 
 ## 확인 필요 (담당자 확정 대기)
 

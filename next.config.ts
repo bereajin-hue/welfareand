@@ -35,8 +35,7 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  // cacheComponents(PPR)는 Cloudflare(OpenNext)에서 아직 미지원 → 전 페이지 정적 생성(SSG)으로 운영
   poweredByHeader: false,
   // 첫 방문자 비중이 높은 마케팅 사이트 → CSS 인라인으로 렌더 블로킹 요청 제거
   experimental: { inlineCss: true },

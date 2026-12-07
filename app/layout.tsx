@@ -38,9 +38,11 @@ export const metadata: Metadata = {
     title: pageMeta.home.title,
     description: pageMeta.home.description,
     url: "/",
+    images: [site.ogImage],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", images: [site.ogImage.url] },
   verification,
+  ...(site.noindex ? { robots: { index: false, follow: false } } : {}),
 };
 
 export const viewport: Viewport = {

@@ -1,3 +1,5 @@
+// OG 이미지 원본 생성기. Cloudflare Workers는 요청 시 파일 읽기가 불가하므로 정적 PNG(public/og.png)로 배포한다.
+// 재생성: 이 파일을 app/opengraph-image.tsx 로 옮겨 `pnpm build` → .next/server/app/opengraph-image.body 를 public/og.png 로 복사 → 다시 이 위치로 되돌림
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";

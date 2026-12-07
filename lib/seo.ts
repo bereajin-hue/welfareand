@@ -18,8 +18,9 @@ export function pageMetadata(key: PageKey, path: string, extra: Partial<Metadata
       url: path,
       title: key === "home" ? title : `${title} | ${site.name}`,
       description,
+      images: [site.ogImage],
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title, description, images: [site.ogImage.url] },
     ...extra,
   };
 }
@@ -34,7 +35,7 @@ export function simpleMetadata(
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { title: `${title} | ${site.name}`, description, url: path },
-    robots: index ? undefined : { index: false, follow: false },
+    openGraph: { title: `${title} | ${site.name}`, description, url: path, images: [site.ogImage] },
+    ...(index ? {} : { robots: { index: false, follow: false } }),
   };
 }

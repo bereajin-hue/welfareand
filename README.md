@@ -3,6 +3,7 @@
 복지앤 기업 전용 폐쇄형 복지몰의 B2B 마케팅 사이트. 목표 전환: **무료 구축 상담 신청**.
 
 - 프로젝트 규칙: [`CLAUDE.md`](CLAUDE.md) · 기획 문서: [`docs/`](docs) · 진행 현황·확인 필요: [`PROGRESS.md`](PROGRESS.md) · 배포: [`DEPLOY.md`](DEPLOY.md)
+- 배포: Cloudflare Workers (OpenNext) — [`DEPLOY.md`](DEPLOY.md)
 - 스택: Next.js 16 (App Router) · React 19 · TypeScript strict · Tailwind CSS v4 · react-hook-form + zod · lucide-react · pnpm
 
 ## 시작하기
@@ -18,6 +19,7 @@ pnpm dev                      # http://localhost:3000
 | `pnpm lint` / `pnpm typecheck` / `pnpm build` | 품질 게이트 (커밋 전 필수) |
 | `pnpm format` | Prettier |
 | `pnpm test:e2e` | Playwright 스모크 (빌드 후, 포트 3100에서 자동 기동) |
+| `pnpm cf:build` / `pnpm cf:preview` / `pnpm cf:deploy` | Cloudflare Workers 빌드 · 로컬 미리보기 · 배포 (DEPLOY.md 0장) |
 | `pnpm screens` | 360/768/1280 스크린샷 → `reports/screens/` (서버 실행 중일 때) |
 
 ## 구조

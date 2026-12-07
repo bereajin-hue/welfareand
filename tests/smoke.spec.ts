@@ -43,7 +43,10 @@ test.describe("페이지 응답", () => {
   test("sitemap / robots / OG", async ({ request }) => {
     expect((await request.get("/sitemap.xml")).status()).toBe(200);
     expect(await (await request.get("/robots.txt")).text()).toContain("Sitemap");
-    const og = await request.get("/opengraph-image");
+    const html = await (await request.get("/")).text();
+    const ogUrl = html.match(/property="og:image" content="([^"]+)"/)?.[1];
+    expect(ogUrl).toBeTruthy();
+    const og = await request.get(new URL(ogUrl!).pathname + new URL(ogUrl!).search);
     expect(og.status()).toBe(200);
     expect(og.headers()["content-type"]).toContain("image/png");
   });
